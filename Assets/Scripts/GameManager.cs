@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ToolSocketManager caliperSocketManager;
 
     [SerializeField] private ParticleSystem confettiParticles;
+    private AudioSource audio;
 
     const float DETACH_TOOLS_AFTER = 3.0f;  // Seconds
 
@@ -46,6 +48,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         StartGame();
+        audio = GetComponent<AudioSource>();
     }
     public void StartGame()
     {
@@ -257,5 +260,10 @@ public class GameManager : MonoBehaviour
     {
         questionPanel.SetActive(false);
         finishedPanel.SetActive(true);
+    }
+
+    public void restartScene()
+    {
+        SceneManager.LoadScene("MainScene");
     }
 }

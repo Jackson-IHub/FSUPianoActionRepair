@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeasurementQuestion
   phase: 3
   step: 9
-  prompt: hat is the correct gap between the underlever and the stop rail felt?
+  prompt: What is the correct gap between the underlever and the stop rail felt?
   type: 0
   correctAnswer: 1.5
   minimumBounds: 0
