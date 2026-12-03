@@ -215,9 +215,9 @@ public class GameManager : MonoBehaviour
             else
             {
                 Debug.Log($"Wrong answer! Tool: {actualToolType}, Location: {actualLocationID}");
+                audio.PlayOneShot(soundScript.sounds[2]);
                 if (currentQuestionAnsweredIncorrectly == false)
                 {
-                    audio.PlayOneShot(soundScript.sounds[2]);
                     questionsAnsweredCorrectly--;
                     currentQuestionAnsweredIncorrectly = true;
                 }
@@ -245,9 +245,9 @@ public class GameManager : MonoBehaviour
             else
             {
                 Debug.Log($"Wrong Measurement!: {selectedMeasurement}");
+                audio.PlayOneShot(soundScript.sounds[2]);
                 if (currentQuestionAnsweredIncorrectly == false)
                 {
-                    audio.PlayOneShot(soundScript.sounds[2]);
                     questionsAnsweredCorrectly--;
                     currentQuestionAnsweredIncorrectly = true;
                 }
