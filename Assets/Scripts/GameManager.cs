@@ -1,8 +1,11 @@
 
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.Events;
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
@@ -25,6 +28,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private ParticleSystem confettiParticles;
     private AudioSource audio;
+    private soundScript soundScript;
 
     const float DETACH_TOOLS_AFTER = 3.0f;  // Seconds
 
@@ -33,6 +37,9 @@ public class GameManager : MonoBehaviour
     private int totalQuestions = 27;
     private int questionsAnsweredCorrectly = 27;
     private float selectedMeasurement;
+    private bool muteOn = false;
+
+    [SerializeField] private bool cheatNextQuestion;
 
     public UnityEvent OnCheckAnswer;
     private void OnEnable()
@@ -49,6 +56,7 @@ public class GameManager : MonoBehaviour
     {
         StartGame();
         audio = GetComponent<AudioSource>();
+        soundScript = GetComponent<soundScript>();
     }
     public void StartGame()
     {
@@ -83,6 +91,8 @@ public class GameManager : MonoBehaviour
         if (next == null)
         {
             changeToFinishedUI();
+            audio.PlayOneShot(soundScript.sounds[1]);
+            playSound(4);
             questionsAnsweredCorrectlyText.text = $"Questions Answered Correctly: {questionsAnsweredCorrectly}/{totalQuestions}";
             Debug.Log("All questions completed!");
             return;
@@ -194,6 +204,8 @@ public class GameManager : MonoBehaviour
                 // Display confetti
                 confettiParticles.Play();
 
+                audio.PlayOneShot(soundScript.sounds[0]);
+
                 // Move tools back
                 StartCoroutine(DetachTools());
 
@@ -205,6 +217,7 @@ public class GameManager : MonoBehaviour
                 Debug.Log($"Wrong answer! Tool: {actualToolType}, Location: {actualLocationID}");
                 if (currentQuestionAnsweredIncorrectly == false)
                 {
+                    audio.PlayOneShot(soundScript.sounds[2]);
                     questionsAnsweredCorrectly--;
                     currentQuestionAnsweredIncorrectly = true;
                 }
@@ -222,8 +235,11 @@ public class GameManager : MonoBehaviour
                 // Display confetti
                 confettiParticles.Play();
 
+                audio.PlayOneShot(soundScript.sounds[0]);
                 // Move tools back
                 StartCoroutine(DetachTools());
+
+                currentQuestionAnsweredIncorrectly = false;
             }
          
             else
@@ -231,6 +247,7 @@ public class GameManager : MonoBehaviour
                 Debug.Log($"Wrong Measurement!: {selectedMeasurement}");
                 if (currentQuestionAnsweredIncorrectly == false)
                 {
+                    audio.PlayOneShot(soundScript.sounds[2]);
                     questionsAnsweredCorrectly--;
                     currentQuestionAnsweredIncorrectly = true;
                 }
@@ -260,10 +277,41 @@ public class GameManager : MonoBehaviour
     {
         questionPanel.SetActive(false);
         finishedPanel.SetActive(true);
+        measurementButton.SetActive(false);
     }
 
     public void restartScene()
     {
         SceneManager.LoadScene("MainScene");
     }
+
+    public void playSound(int soundIndex)
+    {
+        if (soundIndex >= 0 && soundIndex < soundScript.sounds.Count)
+        {
+            audio.PlayOneShot(soundScript.sounds[soundIndex]);
+        }
+        else
+        {
+            Debug.LogWarning($"Sound index {soundIndex} is out of range.");
+        }
+    }
+
+    private void Update()
+    {
+        if (cheatNextQuestion)
+        {
+            cheatNextQuestion = false;
+            NextQuestion();
+            currentQuestionAnsweredIncorrectly = false;
+        }
+    }
+
+    
+    public void ToggleMute()
+    {
+        muteOn = !muteOn;
+        audio.mute = muteOn;
+    }
+    
 }

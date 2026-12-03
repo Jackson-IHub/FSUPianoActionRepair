@@ -4,6 +4,6 @@ using UnityEngine;
 
 public class soundScript : MonoBehaviour
 {
-    public List<GameObject> sounds;
+    public List<AudioClip> sounds;
 
 }

@@ -22,7 +22,6 @@ public class TooltipHelper : MonoBehaviour
 
     private CanvasGroup canvasGroup;
     private Coroutine fadeRoutine;
-
     void Awake()
     {
         // Reuse a CanvasGroup on the canvas if there is one, otherwise add it.
